@@ -1,9 +1,0 @@
-.env
-.local/
-**/node_modules/
-**/dist/
-**/target/
-.idea/
-.vscode/
-*.log
-*.pid

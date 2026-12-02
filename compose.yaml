@@ -1,0 +1,62 @@
+services:
+  # 1. PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: todo-postgres
+    environment:
+      POSTGRES_DB: tododb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - todo-network
+    # --- Added Health Check ---
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tododb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # 2. Spring Boot Backend
+  backend:
+    build: ./backend
+    container_name: todo-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tododb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_FLYWAY_URL: jdbc:postgresql://postgres:5432/tododb
+      SPRING_FLYWAY_USER: postgres
+      SPRING_FLYWAY_PASSWORD: postgres
+    networks:
+      - todo-network
+    # --- Updated depends_on to wait for Postgres to be healthy ---
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # 3. React Frontend
+  frontend:
+    build: ./frontend
+    container_name: todo-frontend
+    ports:
+      - "3000:80"
+    networks:
+      - todo-network
+    depends_on:
+      - backend
+
+# Define the persistent volume
+volumes:
+  postgres_data:
+
+# Define the internal network
+networks:
+  todo-network:
+    driver: bridge
