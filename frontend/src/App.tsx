@@ -12,8 +12,16 @@ type Todo = {
 }
 type Filter = 'all' | 'active' | 'completed'
 
+const isLocal =
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1';
+
+const API_BASE_URL = (
+  isLocal ? 'http://localhost:8080' : 'https://actions-mdhameed-backend-luyu-dwtgt2cg4-mdhameeduddins-projects.vercel.app'
+).replace(/\/+$/, '');
+
 async function api<T>(path = '', options?: RequestInit): Promise<T> {
-  const response = await fetch(`/api/todos${path}`, {
+  const response = await fetch(`${API_BASE_URL}/api/todos${path}`, {
     ...options,
     headers: { 'Content-Type': 'application/json', ...options?.headers },
   })
