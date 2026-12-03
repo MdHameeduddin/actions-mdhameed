@@ -17,6 +17,9 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-and-validate:
     runs-on: ubuntu-latest
@@ -64,18 +67,22 @@ jobs:
         working-directory: .
         run: docker compose build backend
 
+      - name: Stop test database
+        if: always()
+        working-directory: .
+        run: docker compose down -v
+
   deploy:
     needs: build-and-validate
-
     if: >
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       github.event_name == 'workflow_dispatch'
-
     runs-on: ubuntu-latest
 
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BACKEND_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
     steps:
       - name: Code Clone
@@ -89,10 +96,13 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
+      - name: Check Vercel CLI
+        run: vercel --version
+
       - name: Pull Vercel project settings
         working-directory: backend
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --environment=production
 
       - name: Deploy Backend
         working-directory: backend
-        run: vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy --prod --yes
