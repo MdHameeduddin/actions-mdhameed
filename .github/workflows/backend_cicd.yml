@@ -102,9 +102,7 @@ jobs:
       - name: pull vercel environment
         run: vercel pull --yes --environment=production --token=$VERCEL_TOKEN
 
-      - name: build project artifacts
-        run: vercel build --prod --token=$VERCEL_TOKEN
-
+    
       - name: deploy to vercel
         run: vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
 
