@@ -72,6 +72,9 @@ jobs:
     steps:
       - name: Code Clone
         uses: actions/checkout@v5
+        
+      - name: Deploy to Vercel
+        run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Setup Node
         uses: actions/setup-node@v5
