@@ -39,7 +39,7 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
-      # ✅ FIXED HERE: Changed 'db' to 'postgres'
+      
       - name: Start test database from compose
         working-directory: .
         run: docker compose up -d --wait postgres
@@ -85,7 +85,12 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: Pull Vercel project settings
+        working-directory: backend
         run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy Backend
+        working-directory: backend
+        run: vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy (Vercel builds backend/Dockerfile)
         run: vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }}
