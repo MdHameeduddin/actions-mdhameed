@@ -4,4 +4,14 @@
   "git": {
     "deploymentEnabled": false
   }
+  
+  "services": {
+    "backend": {
+      "root": "backend/",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    }
+  }
+
+
 }
