@@ -49,7 +49,7 @@ jobs:
 
       - name: Start test database from compose
         working-directory: .
-        run: docker compose up -d --wait db
+        run: docker compose up -d --wait postgres
 
       - name: Make Maven wrapper executable
         run: chmod +x mvnw
