@@ -99,10 +99,14 @@ jobs:
       - name: Check Vercel CLI
         run: vercel --version
 
-      - name: Pull Vercel project settings
-        working-directory: backend
-        run: vercel pull --yes --environment=production
+      - name: pull vercel environment
+        run: vercel pull --yes --environment=production --token=$VERCEL_TOKEN
 
-      - name: Deploy Backend
-        working-directory: backend
-        run: vercel deploy --prod --yes
+      - name: build project artifacts
+        run: vercel build --prod --token=$VERCEL_TOKEN
+
+      - name: deploy to vercel
+        run: vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
+
+     
+    
