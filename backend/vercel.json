@@ -1,17 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "container",
   "git": {
     "deploymentEnabled": false
-  }
-  
+  },
   "services": {
     "backend": {
-      "root": "backend/",
+      "root": ".",
       "runtime": "container",
       "entrypoint": "Dockerfile"
     }
   }
-
-
 }
