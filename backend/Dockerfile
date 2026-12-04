@@ -17,7 +17,6 @@ FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
 # Copy the built JAR from the build stage. 
-# The wildcard (*) ensures it picks up the exact version name from your pom.xml (todo-backend-0.0.1-SNAPSHOT.jar)
 COPY --from=build /app/target/*.jar app.jar
 
 # Expose the default Spring Boot port
